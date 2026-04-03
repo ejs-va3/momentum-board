@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Momentum Board</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow">Daily planning, upgraded</p>
+                <h1>Momentum Board</h1>
+                <p class="hero-text">
+                    Plan work with priority, deadlines, and a clearer sense of progress instead
+                    of managing everything in one flat list.
+                </p>
+            </div>
+
+            <section class="hero-card" aria-label="Task summary">
+                <div class="hero-stat">
+                    <span class="hero-stat-value" id="completion-rate">0%</span>
+                    <span class="hero-stat-label">Completion rate</span>
+                </div>
+                <div class="hero-stat-grid">
+                    <div>
+                        <span class="mini-stat-value" id="total-count">0</span>
+                        <span class="mini-stat-label">Total tasks</span>
+                    </div>
+                    <div>
+                        <span class="mini-stat-value" id="active-count">0</span>
+                        <span class="mini-stat-label">Still open</span>
+                    </div>
+                    <div>
+                        <span class="mini-stat-value" id="completed-count">0</span>
+                        <span class="mini-stat-label">Completed</span>
+                    </div>
+                    <div>
+                        <span class="mini-stat-value" id="overdue-count">0</span>
+                        <span class="mini-stat-label">Overdue</span>
+                    </div>
+                </div>
+            </section>
+        </header>
+
+        <main class="app-grid">
+            <section class="panel composer-panel">
+                <div class="panel-heading">
+                    <p class="panel-kicker">Task composer</p>
+                    <h2>Capture what matters</h2>
+                </div>
+
+                <form id="task-form" class="task-form">
+                    <label class="field">
+                        <span>Task title</span>
+                        <input
+                            id="task-title"
+                            name="title"
+                            type="text"
+                            maxlength="120"
+                            placeholder="Write the next thing you want to finish"
+                            required
+                        >
+                    </label>
+
+                    <label class="field">
+                        <span>Notes</span>
+                        <textarea
+                            id="task-notes"
+                            name="notes"
+                            rows="4"
+                            maxlength="280"
+                            placeholder="Add context, a checkpoint, or a reminder"
+                        ></textarea>
+                    </label>
+
+                    <div class="field-row">
+                        <label class="field">
+                            <span>Priority</span>
+                            <select id="task-priority" name="priority">
+                                <option value="high">High</option>
+                                <option value="medium" selected>Medium</option>
+                                <option value="low">Low</option>
+                            </select>
+                        </label>
+
+                        <label class="field">
+                            <span>Due date</span>
+                            <input id="task-due-date" name="dueDate" type="date">
+                        </label>
+                    </div>
+
+                    <p class="form-message" id="form-message" aria-live="polite"></p>
+
+                    <div class="form-actions">
+                        <button type="submit" class="primary-button" id="submit-button">Add task</button>
+                        <button type="button" class="ghost-button" id="cancel-edit-button" hidden>Cancel edit</button>
+                    </div>
+                </form>
+
+                <div class="bulk-actions">
+                    <button type="button" class="ghost-button" id="complete-all-button">Mark all complete</button>
+                    <button type="button" class="ghost-button" id="clear-completed-button">Clear completed</button>
+                </div>
+            </section>
+
+            <section class="panel board-panel">
+                <div class="panel-heading">
+                    <p class="panel-kicker">Task board</p>
+                    <h2>Focus with filters</h2>
+                </div>
+
+                <div class="toolbar">
+                    <label class="search-field">
+                        <span class="sr-only">Search tasks</span>
+                        <input id="search-input" type="search" placeholder="Search tasks or notes">
+                    </label>
+
+                    <div class="filter-group" role="tablist" aria-label="Task filters">
+                        <button type="button" class="filter-button active" data-filter="all">All</button>
+                        <button type="button" class="filter-button" data-filter="active">Active</button>
+                        <button type="button" class="filter-button" data-filter="completed">Done</button>
+                        <button type="button" class="filter-button" data-filter="overdue">Overdue</button>
+                    </div>
+
+                    <label class="sort-field">
+                        <span>Sort</span>
+                        <select id="sort-select">
+                            <option value="created">Newest</option>
+                            <option value="dueDate">Due date</option>
+                            <option value="priority">Priority</option>
+                        </select>
+                    </label>
+                </div>
+
+                <div class="results-bar">
+                    <p id="results-label">0 tasks</p>
+                    <p id="next-deadline">No upcoming deadlines</p>
+                </div>
+
+                <ul id="task-list" class="task-list" aria-live="polite"></ul>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
